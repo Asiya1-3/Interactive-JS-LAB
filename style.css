@@ -1,4 +1,3 @@
-
 /* =========================================
    BHAGAVATH CANTEEN - GLOBAL STYLES
 ========================================= */
@@ -180,19 +179,22 @@ section {
 
 
 /* =========================================
-   HERO SECTION
+   HERO SECTION - DARK CHOCOLATE & GOLD
 ========================================= */
 
-.hero {
-    min-height: 560px;
-    max-width: 1250px;
-    margin: auto;
-    padding: 75px 35px;
-
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+.hero.bc-hero {
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+    min-height: calc(100vh - 76px);
+    margin: 0;
+    padding: 64px 36px;
+    display: flex;
     align-items: center;
-    gap: 55px;
+    background:
+        radial-gradient(circle at 78% 28%, rgba(217, 162, 66, 0.2) 0%, transparent 45%),
+        linear-gradient(135deg, #0d0806 0%, #1d120c 52%, #120b08 100%);
+    color: #f9efe2;
 }
 
 .eyebrow {
@@ -207,55 +209,307 @@ section {
     margin-bottom: 15px;
 }
 
-.hero h1 {
-    font-size: clamp(42px, 5vw, 65px);
-    line-height: 1.12;
-    font-weight: 800;
-    letter-spacing: -2px;
+.bc-hero-diagonal {
+    position: absolute;
+    inset: -10% -5%;
+    background: linear-gradient(
+        118deg,
+        transparent 46%,
+        rgba(229, 181, 88, 0.14) 46.4%,
+        rgba(229, 181, 88, 0.04) 64%,
+        transparent 64.5%
+    );
+    pointer-events: none;
 }
 
-.hero h1 span {
-    color: var(--primary);
+.bc-hero-glow {
+    position: absolute;
+    right: 6%;
+    top: 12%;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 184, 92, 0.22) 0%, transparent 70%);
+    filter: blur(24px);
+    pointer-events: none;
 }
 
-.hero-content > p {
-    color: var(--text);
-    margin: 22px 0;
-    max-width: 500px;
+.bc-hero-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
+    gap: 48px;
 }
 
-.hero-buttons {
+.bc-eyebrow {
+    min-height: 30px;
+    background: rgba(229, 181, 88, 0.14);
+    color: #f3cf7c;
+    border: 1px solid rgba(229, 181, 88, 0.35);
+}
+
+.bc-hero-content h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(42px, 5.4vw, 68px);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fbf3e8;
+}
+
+.bc-hero-content h1 span {
+    color: #e8b85c;
+    font-style: italic;
+}
+
+.bc-hero-desc {
+    color: rgba(251, 243, 232, 0.82);
+    margin: 22px 0 28px;
+    max-width: 48ch;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.bc-hero-buttons {
     display: flex;
-    gap: 12px;
+    gap: 14px;
     flex-wrap: wrap;
 }
 
-.hero-stats {
+.bc-btn-gold {
+    background: linear-gradient(135deg, #f3cf7c, #cf9635);
+    color: #190f09;
+    box-shadow: 0 12px 28px rgba(207, 150, 53, 0.28);
+}
+
+.bc-btn-gold:hover {
+    background: linear-gradient(135deg, #f8dc98, #dc9f3b);
+}
+
+.bc-btn-cream {
+    border: 1px solid rgba(243, 207, 124, 0.65);
+    color: #fbf3e8;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.bc-btn-cream:hover {
+    background: rgba(243, 207, 124, 0.14);
+}
+
+.bc-hero-highlights {
+    list-style: none;
     display: flex;
-    gap: 45px;
-    margin-top: 45px;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 34px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f3e4cf;
 }
 
-.hero-stats h3 {
-    font-size: 24px;
-    color: var(--primary);
+.bc-hero-highlights li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.hero-stats p {
-    font-size: 12px;
-    color: var(--text);
+.bc-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e8b85c;
+    box-shadow: 0 0 10px rgba(232, 184, 92, 0.8);
 }
 
-.hero-image {
+/* Diagonal overlapping food photography */
+.bc-hero-visuals {
     position: relative;
+    min-height: 510px;
 }
 
-.hero-image img {
+.bc-dish {
+    position: absolute;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(232, 184, 92, 0.35);
+    background: #170e09;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+    transform-style: preserve-3d;
+}
+
+.bc-dish img {
     width: 100%;
-    height: 410px;
+    height: 100%;
     object-fit: cover;
-    border-radius: 25px;
-    box-shadow: var(--shadow);
+    display: block;
+}
+
+.bc-dish-label {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 6;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #f8dfa2;
+    background: rgba(13, 8, 6, 0.82);
+    border: 1px solid rgba(232, 184, 92, 0.35);
+    backdrop-filter: blur(6px);
+}
+
+.bc-dish-biryani {
+    width: 56%;
+    height: 270px;
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+
+.bc-dish-pizza {
+    width: 50%;
+    height: 245px;
+    top: 96px;
+    right: 0;
+    z-index: 3;
+}
+
+.bc-dish-dosa {
+    width: 58%;
+    height: 240px;
+    bottom: 0;
+    left: 16%;
+    z-index: 4;
+}
+
+/* A. Biryani rising steam (high-visibility) */
+.bc-steam-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+    background: linear-gradient(
+        0deg,
+        rgba(255, 250, 240, 0.28) 0%,
+        rgba(255, 250, 240, 0.08) 45%,
+        transparent 100%
+    );
+}
+
+.bc-steam {
+    position: absolute;
+    bottom: 4%;
+    width: 96px;
+    height: 195px;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse at 50% 70%,
+        rgba(255, 253, 246, 0.92) 0%,
+        rgba(255, 246, 228, 0.55) 45%,
+        rgba(255, 246, 228, 0) 78%
+    );
+    filter: blur(13px);
+    opacity: 0;
+    mix-blend-mode: screen;
+    animation: bcSteamRise 3.8s ease-in-out infinite;
+}
+
+.bc-steam.s1 { left: 8%; animation-delay: 0s; }
+.bc-steam.s2 { left: 30%; width: 112px; animation-delay: 0.95s; }
+.bc-steam.s3 { left: 52%; width: 106px; animation-delay: 1.9s; }
+.bc-steam.s4 { left: 72%; width: 92px; animation-delay: 2.85s; }
+
+@keyframes bcSteamRise {
+    0% {
+        transform: translate3d(0, 36px, 0) scale(0.75);
+        opacity: 0;
+    }
+    22% {
+        opacity: 0.95;
+    }
+    65% {
+        transform: translate3d(20px, -85px, 0) scale(1.45);
+        opacity: 0.62;
+    }
+    100% {
+        transform: translate3d(-16px, -185px, 0) scale(2.05);
+        opacity: 0;
+    }
+}
+
+/* B. Pizza melted-cheese stretch */
+.bc-dish-pizza img {
+    animation: bcPizzaLift 5s ease-in-out infinite;
+}
+
+.bc-cheese-layer {
+    position: absolute;
+    top: 24%;
+    left: 34%;
+    width: 48%;
+    height: 58%;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.bc-cheese-strand {
+    position: absolute;
+    top: 0;
+    border-radius: 999px;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 244, 194, 0.96) 0%,
+        rgba(244, 196, 82, 0.88) 60%,
+        rgba(218, 154, 34, 0.15) 100%
+    );
+    box-shadow: 0 0 10px rgba(244, 196, 82, 0.45);
+    transform-origin: top center;
+    animation: bcCheesePull 3.8s ease-in-out infinite;
+}
+
+.bc-cheese-strand.c1 { left: 16%; width: 4px; height: 68px; animation-delay: 0s; }
+.bc-cheese-strand.c2 { left: 46%; width: 6px; height: 92px; animation-delay: 0.6s; }
+.bc-cheese-strand.c3 { left: 74%; width: 4px; height: 62px; animation-delay: 1.2s; }
+
+@keyframes bcCheesePull {
+    0%, 100% {
+        transform: scaleY(0.72) skewX(0deg);
+        opacity: 0.55;
+    }
+    50% {
+        transform: scaleY(1.25) skewX(5deg);
+        opacity: 0.95;
+    }
+}
+
+@keyframes bcPizzaLift {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+    }
+    50% {
+        transform: scale(1.04) translateY(-4px);
+    }
+}
+
+/* C. Particles.js fine salt sprinkle canvas */
+.bc-coriander-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.bc-coriander-particles canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 
@@ -919,8 +1173,25 @@ section {
         padding: 8px 0;
     }
 
-    .hero {
-        gap: 25px;
+    .bc-hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .bc-hero-desc {
+        margin-inline: auto;
+    }
+
+    .bc-hero-buttons,
+    .bc-hero-highlights {
+        justify-content: center;
+    }
+
+    .bc-hero-visuals {
+        max-width: 580px;
+        width: 100%;
+        margin: 0 auto;
+        min-height: 460px;
     }
 
     .food-grid,
@@ -941,17 +1212,29 @@ section {
         gap: 16px;
     }
 
-    .hero {
-        grid-template-columns: 1fr;
-        padding: 55px 22px;
+    .hero.bc-hero {
+        padding: 44px 20px;
     }
 
-    .hero-image img {
-        height: 280px;
+    .bc-hero-visuals {
+        min-height: 360px;
     }
 
-    .hero-stats {
-        gap: 25px;
+    .bc-dish-biryani {
+        width: 62%;
+        height: 185px;
+    }
+
+    .bc-dish-pizza {
+        width: 54%;
+        height: 168px;
+        top: 68px;
+    }
+
+    .bc-dish-dosa {
+        width: 66%;
+        height: 172px;
+        left: 14%;
     }
 
     .section {
@@ -1001,5 +1284,14 @@ section {
 
     .footer-links {
         flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bc-steam,
+    .bc-dish-pizza img,
+    .bc-cheese-strand {
+        animation: none !important;
+        opacity: 0.85;
     }
 }

@@ -1,4 +1,3 @@
-
 /* =========================================
    BHAGAVATH CANTEEN
    INTERACTIVE JAVASCRIPT LAB TASK - 03
@@ -1206,4 +1205,85 @@ document.getElementById("placeOrderBtn")
 
     console.log("Application Ready!");
 
+})();
+
+
+/* =========================================
+   HERO LIBRARIES - TYPEWRITER, PARTICLES, TILT, GSAP
+========================================= */
+
+(function initHeroLibraries() {
+    window.addEventListener("load", function () {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // 1. Typewriter.js for hero tagline
+        const taglineEl = document.getElementById("bcTypewriterTagline");
+        if (taglineEl && typeof window.Typewriter === "function") {
+            const tw = new window.Typewriter(taglineEl, {
+                loop: !reducedMotion,
+                delay: 55,
+                deleteSpeed: 30
+            });
+            tw.typeString("Fresh Food. Happy Moments.")
+                .pauseFor(1800)
+                .deleteAll()
+                .typeString("Campus Favourites + JS Lab.")
+                .pauseFor(1800)
+                .start();
+        }
+
+        // 2. Particles.js fine salt sprinkle over Masala Dosa
+        if (!reducedMotion && document.getElementById("bcCorianderParticles") && typeof window.particlesJS === "function") {
+            window.particlesJS("bcCorianderParticles", {
+                particles: {
+                    number: { value: 65, density: { enable: true, value_area: 260 } },
+                    color: { value: ["#ffffff", "#fff7e6", "#f3ead8"] },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.9, random: true },
+                    size: { value: 1.8, random: true },
+                    line_linked: { enable: false },
+                    move: {
+                        enable: true,
+                        speed: 2.3,
+                        direction: "bottom",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: { onhover: { enable: false }, onclick: { enable: false }, resize: true }
+                },
+                retina_detect: true
+            });
+        }
+
+        // 3. Vanilla Tilt.js on food cards
+        if (!reducedMotion && typeof window.VanillaTilt !== "undefined") {
+            window.VanillaTilt.init(document.querySelectorAll(".bc-hero .bc-dish"));
+        }
+
+        // 4. GSAP entrance animations
+        if (!reducedMotion && typeof window.gsap !== "undefined") {
+            window.gsap.from(".bc-hero-content > *", {
+                y: 22,
+                opacity: 0,
+                duration: 0.75,
+                stagger: 0.1,
+                ease: "power3.out",
+                clearProps: "transform"
+            });
+
+            window.gsap.from(".bc-hero .bc-dish", {
+                scale: 0.94,
+                opacity: 0,
+                duration: 0.85,
+                stagger: 0.14,
+                ease: "power2.out",
+                clearProps: "transform"
+            });
+        }
+    });
 })();

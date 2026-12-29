@@ -8,9 +8,15 @@
     <title>Bhagavath Canteen | Interactive JS Lab</title>
 
     <link rel="stylesheet" href="style.css">
-
+    
     <!-- External JavaScript -->
     <script src="script.js" defer></script>
+    <!-- Hero Library Dependencies (scoped to #home) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hover.css@2.3.2/css/hover-min.css">
+    <script src="https://cdn.jsdelivr.net/npm/typewriter-effect@2.21.0/dist/core.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 </head>
 
 <body>
@@ -46,65 +52,85 @@
 
     <main>
 
-        <!-- ================= HOME ================= -->
+        <!-- ================= HOME (LIBRARY-POWERED HERO) ================= -->
 
-        <section id="home" class="hero">
+        <section id="home" class="hero bc-hero" aria-label="Bhagavath Canteen Hero">
+            <div class="bc-hero-diagonal" aria-hidden="true"></div>
+            <div class="bc-hero-glow" aria-hidden="true"></div>
 
-            <div class="hero-content">
+            <div class="bc-hero-container">
+                <div class="bc-hero-content">
+                    <span class="eyebrow bc-eyebrow" id="bcTypewriterTagline">
+                        Fresh Food. Happy Moments.
+                    </span>
 
-                <span class="eyebrow">
-                    WELCOME TO BHAGAVATH CANTEEN
-                </span>
+                    <h1>
+                        Bhagavath <span>Canteen</span>
+                    </h1>
 
-                <h1>
-                    Fresh Food.<br>
-                    <span>Happy Moments.</span>
-                </h1>
+                    <p class="bc-hero-desc">
+                        Delicious food, warm vibes and a touch of learning! Discover your campus favourites and explore the fun of JavaScript.
+                    </p>
 
-                <p>
-                    Your campus food destination!
-                    Explore our delicious menu, place your order
-                    and experience a smart canteen system
-                    powered by JavaScript.
-                </p>
+                    <div class="hero-buttons bc-hero-buttons">
+                        <a href="#cart" class="btn btn-primary bc-btn-gold hvr-float-shadow">
+                            Explore Menu →
+                        </a>
 
-                <div class="hero-buttons">
-                    <a href="#cart" class="btn btn-primary">
-                        Explore Menu →
-                    </a>
+                        <a href="#variables" class="btn btn-outline bc-btn-cream hvr-glow">
+                            Learn JavaScript →
+                        </a>
+                    </div>
 
-                    <a href="#variables" class="btn btn-outline">
-                        Explore JavaScript
-                    </a>
+                    <ul class="bc-hero-highlights">
+                        <li><span class="bc-dot" aria-hidden="true"></span>Delicious Food</li>
+                        <li><span class="bc-dot" aria-hidden="true"></span>Happy Customers</li>
+                        <li><span class="bc-dot" aria-hidden="true"></span>Learn &amp; Grow</li>
+                    </ul>
                 </div>
 
-                <div class="hero-stats">
+                <div class="bc-hero-visuals" aria-hidden="true">
+                    <!-- A. Biryani with continuous rising steam -->
+                    <figure class="bc-dish bc-dish-biryani" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.15">
+                        <img
+                            src="assets/images/chicken biryani.webp"
+                            alt="Hot aromatic chicken biryani with rising steam"
+                        >
+                        <div class="bc-steam-layer">
+                            <span class="bc-steam s1"></span>
+                            <span class="bc-steam s2"></span>
+                            <span class="bc-steam s3"></span>
+                            <span class="bc-steam s4"></span>
+                        </div>
+                        <figcaption class="bc-dish-label">Biryani</figcaption>
+                    </figure>
 
-                    <div>
-                        <h3>05+</h3>
-                        <p>Food Items</p>
-                    </div>
+                    <!-- B. Pizza with continuous melted-cheese stretch -->
+                    <figure class="bc-dish bc-dish-pizza" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.15">
+                        <img
+                            src="assets/images/pizza.jpg"
+                            alt="Freshly baked pizza with stretching melted cheese"
+                            onerror="this.onerror=null;this.src='assets/fried rice.jpg';"
+                        >
+                        <div class="bc-cheese-layer">
+                            <span class="bc-cheese-strand c1"></span>
+                            <span class="bc-cheese-strand c2"></span>
+                            <span class="bc-cheese-strand c3"></span>
+                        </div>
+                        <figcaption class="bc-dish-label">Pizza</figcaption>
+                    </figure>
 
-                    <div>
-                        <h3>100%</h3>
-                        <p>Fresh Taste</p>
-                    </div>
-
-                    <div>
-                        <h3>24/7</h3>
-                        <p>Learning Mode</p>
-                    </div>
-
+                    <!-- C. Masala Dosa with Particles.js coriander sprinkling -->
+                    <figure class="bc-dish bc-dish-dosa" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.15">
+                        <img
+                            src="assets/images/masala dosa.jpg"
+                            alt="Crispy golden masala dosa with fresh coriander leaves"
+                        >
+                        <div id="bcCorianderParticles" class="bc-coriander-particles"></div>
+                        <figcaption class="bc-dish-label">Masala Dosa</figcaption>
+                    </figure>
                 </div>
-
             </div>
-
-            <div class="hero-image">
-                <img
-                    src="assets/fried rice.jpg"
-                    alt="Delicious Indian food served on a table">
-            </div>
-
         </section>
 
 
@@ -559,7 +585,7 @@ Click a button to test event handling...
 
                 <article class="food-card">
                     <img
-                        src="assets/veg fried rice.jpg"
+                        src="assets/images/fried rice.jpg"
                         alt="Vegetable fried rice">
 
                     <div class="food-details">
@@ -583,7 +609,7 @@ Click a button to test event handling...
 
                 <article class="food-card">
                     <img
-                        src="assets/chicken biryani.webp"
+                        src="assets/images/chicken biryani.webp"
                         alt="Chicken biryani">
 
                     <div class="food-details">
@@ -606,7 +632,7 @@ Click a button to test event handling...
 
                 <article class="food-card">
                     <img
-                        src="assets/masala dosa.jpg"
+                        src="assets/images/masala dosa.jpg"
                         alt="Masala dosa">
 
                     <div class="food-details">
@@ -629,7 +655,7 @@ Click a button to test event handling...
 
                 <article class="food-card">
                     <img
-                        src="assets/sandwitch.jpg"
+                        src="assets/images/sandwitch.jpg"
                         alt="Fresh vegetable sandwich">
 
                     <div class="food-details">
@@ -652,7 +678,7 @@ Click a button to test event handling...
 
                 <article class="food-card">
                     <img
-                        src="assets/juice.jpg"
+                        src="assets/images/juice.jpg"
                         alt="Fresh fruit juice">
 
                     <div class="food-details">
